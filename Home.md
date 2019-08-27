@@ -32,6 +32,7 @@ public void ShareCurrentMeasurement()
 }
 ```
 If you don't need to send any data, pass null for content. Refer to [this link](https://doc.photonengine.com/en-us/realtime/current/reference/serialization-in-photon) to check which types are serializable. Note that this function need not be inside `EventsCentral` class.
+
 3. Receive event:
 ```C#
 private void OnEvent(byte eventcode, object content, int senderid)
@@ -42,12 +43,12 @@ private void OnEvent(byte eventcode, object content, int senderid)
       vector3 position = (vector3)content[0];
       bool secondVariable = (bool)content[1];
       float thirdVariable = (float)content[2];
-
+      RemoteShareMeasurementGraphic(position, secondVar, thirdVar);
       break;
     }
 }
 ``` 
-3. Remote version of local function:
+4. Remote version of local function:
 ```C#
 public void RemoteShareMeasurementGraphic(vector3 position, bool secondVar, float thirdVar)
 {
